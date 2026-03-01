@@ -1,0 +1,224 @@
+services:
+
+  ## Router
+  rawg-router-01:
+    build:
+      context: .
+    image: local/mongodb-shard-base
+    container_name: rawg-router-01
+    ## command: mongos --port 27017 --configdb rs-config-server/configsvr01:27017,configsvr02:27017,configsvr03:27017 --bind_ip_all --keyFile /data/mongodb-keyfile
+    ports:
+      - 27117:27017
+    restart: always
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_router_01_db:/data/db
+      - rawg_mongodb_router_01_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    entrypoint: ["/scripts/entrypoint-route.sh"]
+
+  rawg-router-02:
+    image: local/mongodb-shard-base
+    container_name: rawg-router-02
+    command: mongos --port 27017 --configdb rs-config-server/rawg-config-01:27017,rawg-config-02:27017,rawg-config-03:27017 --bind_ip_all --keyFile /data/mongodb-keyfile
+    ports:
+      - 27118:27017
+    restart: always
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_router_02_db:/data/db
+      - rawg_mongodb_router_02_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+
+  ## Config Servers
+  rawg-config-01:
+    image: local/mongodb-shard-base
+    container_name: rawg-config-01
+    ## command: mongod --port 27017 --configsvr --replSet rs-config-server --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_config_01_db:/data/db
+      - rawg_mongodb_config_01_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always ## restart: no
+    entrypoint: ["/scripts/entrypoint-replset-prim.sh", "rs-config-server", "configsvr", "rawg-config-01:27017,rawg-config-02:27017,rawg-config-03:27017"]
+
+  rawg-config-02:
+    image: local/mongodb-shard-base
+    container_name: rawg-config-02
+    ## command: mongod --port 27017 --configsvr --replSet rs-config-server --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_config_02_db:/data/db
+      - rawg_mongodb_config_02_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-config-server", "configsvr", "rawg-config-01:27017,rawg-config-02:27017,rawg-config-03:27017"]
+
+  rawg-config-03:
+    image: local/mongodb-shard-base
+    container_name: rawg-config-03
+    ## command: mongod --port 27017 --configsvr --replSet rs-config-server --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_config_03_db:/data/db
+      - rawg_mongodb_config_03_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-config-server", "configsvr", "rawg-config-01:27017,rawg-config-02:27017,rawg-config-03:27017"]
+
+  ## Shards 01
+  rawg-shard-01-a:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-01-a
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-01 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_01_a_db:/data/db
+      - rawg_mongodb_shard_01_a_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-prim.sh", "rs-shard-01", "shardsvr", "rawg-shard-01-a:27017,rawg-shard-01-b:27017,rawg-shard-01-c:27017"]
+
+  rawg-shard-01-b:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-01-b
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-01 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_01_b_db:/data/db
+      - rawg_mongodb_shard_01_b_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-shard-01", "shardsvr", "rawg-shard-01-a:27017,rawg-shard-01-b:27017,rawg-shard-01-c:27017"]
+
+  rawg-shard-01-c:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-01-c
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-01 --keyFile /data/mongodb-keyfile
+    command: ["sleep", "infinity"] # for delayed manual start
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_01_c_db:/data/db
+      - rawg_mongodb_shard_01_c_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    ## entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-shard-01", "shardsvr", "rawg-shard-01-a:27017,rawg-shard-01-b:27017,rawg-shard-01-c:27017"]
+
+  ## Shards 02
+  rawg-shard-02-a:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-02-a
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-02 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_02_a_db:/data/db
+      - rawg_mongodb_shard_02_a_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-prim.sh", "rs-shard-02", "shardsvr", "rawg-shard-02-a:27017,rawg-shard-02-b:27017,rawg-shard-02-c:27017"]
+
+  rawg-shard-02-b:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-02-b
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-02 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_02_b_db:/data/db
+      - rawg_mongodb_shard_02_b_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-shard-02", "shardsvr", "rawg-shard-02-a:27017,rawg-shard-02-b:27017,rawg-shard-02-c:27017"]
+
+  rawg-shard-02-c:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-02-c
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-02 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_02_c_db:/data/db
+      - rawg_mongodb_shard_02_c_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-shard-02", "shardsvr", "rawg-shard-02-a:27017,rawg-shard-02-b:27017,rawg-shard-02-c:27017"]
+
+  ## Shards 03
+  rawg-shard-03-a:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-03-a
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-03 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_03_a_db:/data/db
+      - rawg_mongodb_shard_03_a_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-prim.sh", "rs-shard-03", "shardsvr", "rawg-shard-03-a:27017,rawg-shard-03-b:27017,rawg-shard-03-c:27017"]
+
+  rawg-shard-03-b:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-03-b
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-03 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_03_b_db:/data/db
+      - rawg_mongodb_shard_03_b_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-shard-03", "shardsvr", "rawg-shard-03-a:27017,rawg-shard-03-b:27017,rawg-shard-03-c:27017"]
+
+  rawg-shard-03-c:
+    image: local/mongodb-shard-base
+    container_name: rawg-shard-03-c
+    ## command: mongod --port 27017 --shardsvr --replSet rs-shard-03 --keyFile /data/mongodb-keyfile
+    volumes:
+      - ./scripts:/scripts
+      - rawg_mongodb_shard_03_c_db:/data/db
+      - rawg_mongodb_shard_03_c_config:/data/configdb
+      - rawg_mongodb_shared_mnt:/data/shared
+    restart: always
+    entrypoint: ["/scripts/entrypoint-replset-sec.sh", "rs-shard-03", "shardsvr", "rawg-shard-03-a:27017,rawg-shard-03-b:27017,rawg-shard-03-c:27017"]
+
+  ## DB init
+  rawg-db-init:
+    image: local/mongodb-shard-base
+    container_name: rawg-db-init
+    volumes:
+      - ./scripts:/scripts
+      - ./datasets:/datasets
+      - ./schemas:/schemas
+      - rawg_mongodb_shared_mnt:/data/shared
+    env_file:
+    - ./scripts/.env
+    entrypoint: ["node", "/scripts/entrypoint-db-init.js"]
+
+volumes:
+  rawg_mongodb_shared_mnt:
+  rawg_mongodb_router_01_db:
+  rawg_mongodb_router_01_config:
+  rawg_mongodb_router_02_db:
+  rawg_mongodb_router_02_config:
+  rawg_mongodb_config_01_db:
+  rawg_mongodb_config_01_config:
+  rawg_mongodb_config_02_db:
+  rawg_mongodb_config_02_config:
+  rawg_mongodb_config_03_db:
+  rawg_mongodb_config_03_config:
+  rawg_mongodb_shard_01_a_db:
+  rawg_mongodb_shard_01_a_config:
+  rawg_mongodb_shard_01_b_db:
+  rawg_mongodb_shard_01_b_config:
+  rawg_mongodb_shard_01_c_db:
+  rawg_mongodb_shard_01_c_config:
+  rawg_mongodb_shard_02_a_db:
+  rawg_mongodb_shard_02_a_config:
+  rawg_mongodb_shard_02_b_db:
+  rawg_mongodb_shard_02_b_config:
+  rawg_mongodb_shard_02_c_db:
+  rawg_mongodb_shard_02_c_config:
+  rawg_mongodb_shard_03_a_db:
+  rawg_mongodb_shard_03_a_config:
+  rawg_mongodb_shard_03_b_db:
+  rawg_mongodb_shard_03_b_config:
+  rawg_mongodb_shard_03_c_db:
+  rawg_mongodb_shard_03_c_config:

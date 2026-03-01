@@ -1,0 +1,10 @@
+{
+  "name": "mongo-init",
+  "version": "1.0.0",
+  "main": "scripts/entrypoint-db-init.js",
+  "dependencies": {
+    "mongodb": "^6.5.0",
+    "readline-sync": "^1.4.10",
+    "yargs": "^17.7.2"
+  }
+}

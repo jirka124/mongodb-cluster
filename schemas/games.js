@@ -1,0 +1,91 @@
+module.exports = {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: [
+        "id",
+        "slug",
+        "name",
+        "description",
+        "released",
+        "ratings",
+        "alternative_names",
+      ],
+      properties: {
+        _id: { bsonType: "objectId" },
+        id: { bsonType: "int" },
+        slug: { bsonType: "string" },
+        name: { bsonType: "string" },
+        name_original: { bsonType: "string" },
+        description: { bsonType: "string" },
+        metacritic: { bsonType: ["int", "null"] },
+        released: {
+          bsonType: ["string", "null"],
+          pattern: "^\\d{4}-\\d{2}-\\d{2}$",
+        },
+        tba: { bsonType: "bool" },
+        updated: {
+          bsonType: "string",
+          description:
+            "Datum a čas poslední aktualizace v ISO 8601 formátu bez milisekund a časové zóny",
+          pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+        },
+        background_image: { bsonType: ["string", "null"] },
+        background_image_additional: { bsonType: ["string", "null"] },
+        website: { bsonType: ["string", "null"] },
+        rating: { bsonType: ["int", "double"] },
+        rating_top: { bsonType: "int" },
+
+        ratings: {
+          bsonType: "array",
+          items: {
+            bsonType: "object",
+            required: ["id", "title", "count", "percent"],
+            properties: {
+              id: { bsonType: "int" },
+              title: { bsonType: "string" },
+              count: { bsonType: "int" },
+              percent: { bsonType: ["int", "double"] },
+            },
+          },
+        },
+
+        added: { bsonType: "int" },
+        playtime: { bsonType: "int" },
+        screenshots_count: { bsonType: "int" },
+        movies_count: { bsonType: "int" },
+        creators_count: { bsonType: "int" },
+        achievements_count: { bsonType: "int" },
+        parent_achievements_count: { bsonType: "int" },
+        reddit_url: { bsonType: ["string", "null"] },
+        reddit_name: { bsonType: ["string", "null"] },
+        reddit_description: { bsonType: ["string", "null"] },
+        reddit_logo: { bsonType: ["string", "null"] },
+        reddit_count: { bsonType: "int" },
+        twitch_count: { bsonType: "int" },
+        youtube_count: { bsonType: "int" },
+        reviews_text_count: { bsonType: "int" },
+        ratings_count: { bsonType: "int" },
+        suggestions_count: { bsonType: "int" },
+
+        alternative_names: {
+          bsonType: "array",
+          items: { bsonType: "string" },
+        },
+
+        metacritic_url: { bsonType: ["string", "null"] },
+        parents_count: { bsonType: "int" },
+        additions_count: { bsonType: "int" },
+        game_series_count: { bsonType: "int" },
+        user_game: { bsonType: ["object", "null"] },
+        reviews_count: { bsonType: "int" },
+        saturated_color: { bsonType: "string" },
+        dominant_color: { bsonType: "string" },
+        esrb_rating: { bsonType: ["string", "null"] },
+        clip: { bsonType: ["object", "null"] },
+        description_raw: { bsonType: "string" },
+      },
+      additionalProperties: true,
+    },
+  },
+};

@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Steam",
+    "domain": "store.steampowered.com",
+    "slug": "steam",
+    "games_count": 111360,
+    "image_background": "https://media.rawg.io/media/games/021/021c4e21a1824d2526f925eff6324653.jpg"
+  },
+  {
+    "id": 3,
+    "name": "PlayStation Store",
+    "domain": "store.playstation.com",
+    "slug": "playstation-store",
+    "games_count": 8040,
+    "image_background": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Xbox Store",
+    "domain": "microsoft.com",
+    "slug": "xbox-store",
+    "games_count": 4926,
+    "image_background": "https://media.rawg.io/media/games/20a/20aa03a10cda45239fe22d035c0ebe64.jpg"
+  },
+  {
+    "id": 4,
+    "name": "App Store",
+    "domain": "apps.apple.com",
+    "slug": "apple-appstore",
+    "games_count": 75582,
+    "image_background": "https://media.rawg.io/media/games/aa3/aa36ba4b486a03ddfaef274fb4f5afd4.jpg"
+  },
+  {
+    "id": 5,
+    "name": "GOG",
+    "domain": "gog.com",
+    "slug": "gog",
+    "games_count": 6739,
+    "image_background": "https://media.rawg.io/media/games/d1a/d1a2e99ade53494c6330a0ed945fe823.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Nintendo Store",
+    "domain": "nintendo.com",
+    "slug": "nintendo",
+    "games_count": 9129,
+    "image_background": "https://media.rawg.io/media/games/713/713269608dc8f2f40f5a670a14b2de94.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Xbox 360 Store",
+    "domain": "marketplace.xbox.com",
+    "slug": "xbox360",
+    "games_count": 1915,
+    "image_background": "https://media.rawg.io/media/games/d46/d46373f39458670305704ef089387520.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Google Play",
+    "domain": "play.google.com",
+    "slug": "google-play",
+    "games_count": 17111,
+    "image_background": "https://media.rawg.io/media/games/b6b/b6b20bfc4b34e312dbc8aac53c95a348.jpg"
+  },
+  {
+    "id": 9,
+    "name": "itch.io",
+    "domain": "itch.io",
+    "slug": "itch",
+    "games_count": 654161,
+    "image_background": "https://media.rawg.io/media/games/d1f/d1f872a48286b6b751670817d5c1e1be.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Epic Games",
+    "domain": "epicgames.com",
+    "slug": "epic-games",
+    "games_count": 1387,
+    "image_background": "https://media.rawg.io/media/games/253/2534a46f3da7fa7c315f1387515ca393.jpg"
+  }
+]

@@ -1,0 +1,23 @@
+module.exports = {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["id", "name", "slug", "games_count", "image_background"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        id: { bsonType: "int", description: "Unique genre ID" },
+        name: { bsonType: "string", description: "Genre name" },
+        slug: { bsonType: "string", description: "URL-friendly identifier" },
+        games_count: {
+          bsonType: "int",
+          description: "Number of games in this genre",
+        },
+        image_background: {
+          bsonType: "string",
+          description: "URL of background image",
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+};

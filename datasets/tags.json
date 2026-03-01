@@ -1,0 +1,322 @@
+[
+  {
+    "id": 31,
+    "name": "Singleplayer",
+    "slug": "singleplayer",
+    "games_count": 239531,
+    "image_background": "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 40847,
+    "name": "Steam Achievements",
+    "slug": "steam-achievements",
+    "games_count": 45635,
+    "image_background": "https://media.rawg.io/media/games/d82/d82990b9c67ba0d2d09d4e6fa88885a7.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 7,
+    "name": "Multiplayer",
+    "slug": "multiplayer",
+    "games_count": 40685,
+    "image_background": "https://media.rawg.io/media/games/73e/73eecb8909e0c39fb246f457b5d6cbbe.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 40836,
+    "name": "Full controller support",
+    "slug": "full-controller-support",
+    "games_count": 21500,
+    "image_background": "https://media.rawg.io/media/games/da1/da1b267764d77221f07a4386b6548e5a.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 40849,
+    "name": "Steam Cloud",
+    "slug": "steam-cloud",
+    "games_count": 22171,
+    "image_background": "https://media.rawg.io/media/games/713/713269608dc8f2f40f5a670a14b2de94.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 13,
+    "name": "Atmospheric",
+    "slug": "atmospheric",
+    "games_count": 36965,
+    "image_background": "https://media.rawg.io/media/games/fc1/fc1307a2774506b5bd65d7e8424664a7.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 7808,
+    "name": "steam-trading-cards",
+    "slug": "steam-trading-cards",
+    "games_count": 7568,
+    "image_background": "https://media.rawg.io/media/games/b8c/b8c243eaa0fbac8115e0cdccac3f91dc.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 42,
+    "name": "Great Soundtrack",
+    "slug": "great-soundtrack",
+    "games_count": 3427,
+    "image_background": "https://media.rawg.io/media/games/ee3/ee3e10193aafc3230ba1cae426967d10.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 24,
+    "name": "RPG",
+    "slug": "rpg",
+    "games_count": 24323,
+    "image_background": "https://media.rawg.io/media/games/be0/be01c3d7d8795a45615da139322ca080.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 18,
+    "name": "Co-op",
+    "slug": "co-op",
+    "games_count": 13224,
+    "image_background": "https://media.rawg.io/media/games/b49/b4912b5dbfc7ed8927b65f05b8507f6c.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 118,
+    "name": "Story Rich",
+    "slug": "story-rich",
+    "games_count": 24912,
+    "image_background": "https://media.rawg.io/media/games/b7d/b7d3f1715fa8381a4e780173a197a615.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 36,
+    "name": "Open World",
+    "slug": "open-world",
+    "games_count": 8568,
+    "image_background": "https://media.rawg.io/media/games/b45/b45575f34285f2c4479c9a5f719d972e.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 411,
+    "name": "cooperative",
+    "slug": "cooperative",
+    "games_count": 5925,
+    "image_background": "https://media.rawg.io/media/games/d2c/d2c74dacd89fd817c2deb625b01adb1a.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 8,
+    "name": "First-Person",
+    "slug": "first-person",
+    "games_count": 34959,
+    "image_background": "https://media.rawg.io/media/games/d82/d82990b9c67ba0d2d09d4e6fa88885a7.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 45,
+    "name": "2D",
+    "slug": "2d",
+    "games_count": 202536,
+    "image_background": "https://media.rawg.io/media/games/14a/14a83c56ff668baaced6e8c8704b6391.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 149,
+    "name": "Third Person",
+    "slug": "third-person",
+    "games_count": 13418,
+    "image_background": "https://media.rawg.io/media/games/b49/b4912b5dbfc7ed8927b65f05b8507f6c.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 32,
+    "name": "Sci-fi",
+    "slug": "sci-fi",
+    "games_count": 20879,
+    "image_background": "https://media.rawg.io/media/games/157/15742f2f67eacff546738e1ab5c19d20.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 40845,
+    "name": "Partial Controller Support",
+    "slug": "partial-controller-support",
+    "games_count": 13084,
+    "image_background": "https://media.rawg.io/media/games/c80/c80bcf321da44d69b18a06c04d942662.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 16,
+    "name": "Horror",
+    "slug": "horror",
+    "games_count": 47194,
+    "image_background": "https://media.rawg.io/media/games/8d6/8d69eb6c32ed6acfd75f82d532144993.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 30,
+    "name": "FPS",
+    "slug": "fps",
+    "games_count": 14276,
+    "image_background": "https://media.rawg.io/media/games/2ba/2bac0e87cf45e5b508f227d281c9252a.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 9,
+    "name": "Online Co-Op",
+    "slug": "online-co-op",
+    "games_count": 6791,
+    "image_background": "https://media.rawg.io/media/games/c6b/c6bfece1daf8d06bc0a60632ac78e5bf.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 64,
+    "name": "Fantasy",
+    "slug": "fantasy",
+    "games_count": 30821,
+    "image_background": "https://media.rawg.io/media/games/63f/63f0e68688cad279ed38cde931dbfcdb.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 4,
+    "name": "Funny",
+    "slug": "funny",
+    "games_count": 27201,
+    "image_background": "https://media.rawg.io/media/games/49c/49c3dfa4ce2f6f140cc4825868e858cb.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 26,
+    "name": "Gore",
+    "slug": "gore",
+    "games_count": 6228,
+    "image_background": "https://media.rawg.io/media/games/9fa/9fa63622543e5d4f6d99aa9d73b043de.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 49,
+    "name": "Difficult",
+    "slug": "difficult",
+    "games_count": 13896,
+    "image_background": "https://media.rawg.io/media/games/48e/48e63bbddeddbe9ba81942772b156664.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 40850,
+    "name": "Steam Leaderboards",
+    "slug": "steam-leaderboards",
+    "games_count": 7794,
+    "image_background": "https://media.rawg.io/media/games/e04/e04963f3ac4c4fa83a1dc0b9231e50db.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 6,
+    "name": "Exploration",
+    "slug": "exploration",
+    "games_count": 26645,
+    "image_background": "https://media.rawg.io/media/games/095/0953bf01cd4e4dd204aba85489ac9868.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 193,
+    "name": "Classic",
+    "slug": "classic",
+    "games_count": 1818,
+    "image_background": "https://media.rawg.io/media/games/3cf/3cff89996570cf29a10eb9cd967dcf73.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 37,
+    "name": "Sandbox",
+    "slug": "sandbox",
+    "games_count": 7823,
+    "image_background": "https://media.rawg.io/media/games/310/3106b0e012271c5ffb16497b070be739.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 189,
+    "name": "Female Protagonist",
+    "slug": "female-protagonist",
+    "games_count": 14236,
+    "image_background": "https://media.rawg.io/media/games/651/651ae84f2d5e36206aad90976a453329.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 1,
+    "name": "Survival",
+    "slug": "survival",
+    "games_count": 9969,
+    "image_background": "https://media.rawg.io/media/games/b45/b45575f34285f2c4479c9a5f719d972e.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 123,
+    "name": "Comedy",
+    "slug": "comedy",
+    "games_count": 13825,
+    "image_background": "https://media.rawg.io/media/games/7fa/7fa0b586293c5861ee32490e953a4996.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 34,
+    "name": "Violent",
+    "slug": "violent",
+    "games_count": 7314,
+    "image_background": "https://media.rawg.io/media/games/4be/4be6a6ad0364751a96229c56bf69be59.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 79,
+    "name": "Free to Play",
+    "slug": "free-to-play",
+    "games_count": 8613,
+    "image_background": "https://media.rawg.io/media/games/baf/baf9905270314e07e6850cffdb51df41.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 397,
+    "name": "Online multiplayer",
+    "slug": "online-multiplayer",
+    "games_count": 3804,
+    "image_background": "https://media.rawg.io/media/games/d2c/d2c74dacd89fd817c2deb625b01adb1a.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 198,
+    "name": "Split Screen",
+    "slug": "split-screen",
+    "games_count": 7505,
+    "image_background": "https://media.rawg.io/media/games/33b/33b825c76382931df0fd8ecddf5caebe.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 15,
+    "name": "Stealth",
+    "slug": "stealth",
+    "games_count": 6765,
+    "image_background": "https://media.rawg.io/media/games/9dd/9ddabb34840ea9227556670606cf8ea3.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 75,
+    "name": "Local Co-Op",
+    "slug": "local-co-op",
+    "games_count": 5815,
+    "image_background": "https://media.rawg.io/media/games/0fd/0fd84d36596a83ef2e5a35f63a072218.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 69,
+    "name": "Action-Adventure",
+    "slug": "action-adventure",
+    "games_count": 19191,
+    "image_background": "https://media.rawg.io/media/games/9aa/9aa42d16d425fa6f179fc9dc2f763647.jpg",
+    "language": "eng"
+  },
+  {
+    "id": 122,
+    "name": "Pixel Graphics",
+    "slug": "pixel-graphics",
+    "games_count": 96832,
+    "image_background": "https://media.rawg.io/media/games/3be/3be0e624424d3453005019799a760af2.jpg",
+    "language": "eng"
+  }
+]
